@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d26d5u6xab2ly"]
+
+[ext_resource type="Script" uid="uid://cxop5tdm40631" path="res://Scripts/card.gd" id="1_brehn"]
+[ext_resource type="Texture2D" uid="uid://6n7dwp84xfor" path="res://Assets/grief_2_sadness.png" id="3_brehn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dbpq"]
+size = Vector2(30, 50)
+
+[node name="Card" type="Control" unique_id=1637755963]
+custom_minimum_size = Vector2(45, 75)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 30.0
+offset_bottom = 50.0
+offset_transform_enabled = true
+mouse_default_cursor_shape = 6
+script = ExtResource("1_brehn")
+metadata/stats = {
+"color": "r",
+"rank": 0
+}
+
+[node name="Draggable" type="Area2D" parent="." unique_id=333534000 groups=["droppable"]]
+z_index = 1
+priority = 4097
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Draggable" unique_id=1436784510]
+position = Vector2(22.5, 37.5)
+scale = Vector2(1.5, 1.5)
+shape = SubResource("RectangleShape2D_4dbpq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Draggable" unique_id=1575987592]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_brehn")
+centered = false
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="Draggable" to="." method="_on_draggable_body_entered"]
+[connection signal="body_exited" from="Draggable" to="." method="_on_draggable_body_exited"]

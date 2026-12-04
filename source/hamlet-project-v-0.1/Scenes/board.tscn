@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://bnekj5o5bm2kp"]
+
+[ext_resource type="Script" uid="uid://ck08n845vmq5x" path="res://Scripts/board.gd" id="1_uh3b8"]
+[ext_resource type="Shader" uid="uid://ci08pxp4btqym" path="res://Scripts/board.gdshader" id="2_twe5h"]
+[ext_resource type="PackedScene" uid="uid://kc6vt1ccoolx" path="res://Scenes/action.tscn" id="3_shhme"]
+[ext_resource type="Texture2D" uid="uid://b06fd48l5dc56" path="res://Assets/ToD.png" id="4_s4i1f"]
+[ext_resource type="PackedScene" uid="uid://d26d5u6xab2ly" path="res://Scenes/card.tscn" id="4_shhme"]
+[ext_resource type="FontFile" uid="uid://dpr1bg5cw1w6w" path="res://Assets/StyleScript-Regular.ttf" id="4_twe5h"]
+[ext_resource type="Texture2D" uid="uid://bw00230gqc8v8" path="res://Assets/pawn.png" id="5_bh37u"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aldrq"]
+shader = ExtResource("2_twe5h")
+shader_parameter/strength = 0.170000008075
+shader_parameter/speed = 0.400000019
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dbpq"]
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdimc"]
+border_width_left = 24
+border_width_top = 24
+border_width_right = 24
+border_width_bottom = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p1bsv"]
+bg_color = Color(0.47788018, 0.47788018, 0.47788, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+
+[node name="Board" type="Control" unique_id=2079772205]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_uh3b8")
+
+[node name="Background" type="ColorRect" parent="." unique_id=121626739]
+z_index = -1
+material = SubResource("ShaderMaterial_aldrq")
+layout_mode = 0
+offset_right = 1691.0
+offset_bottom = 966.0
+mouse_filter = 2
+color = Color(0.3665946, 0.3665946, 0.36659458, 1)
+
+[node name="Action" parent="." unique_id=169558915 instance=ExtResource("3_shhme")]
+visible = false
+layout_mode = 1
+offset_left = 1088.0
+offset_top = 673.0
+offset_right = 1088.0
+offset_bottom = 673.0
+metadata/type = "purge"
+
+[node name="Card" parent="." unique_id=1637755963 instance=ExtResource("4_shhme")]
+visible = false
+layout_mode = 0
+offset_left = 744.0
+offset_top = 136.0
+offset_right = 744.0
+offset_bottom = 136.0
+metadata/stats = {
+"color": "r",
+"rank": 4
+}
+
+[node name="Holder" type="HBoxContainer" parent="." unique_id=1222806222]
+propagate_maximum_size = false
+layout_mode = 0
+offset_left = 585.0
+offset_top = 741.0
+offset_right = 625.0
+offset_bottom = 781.0
+mouse_filter = 2
+theme_override_constants/separation = -20
+
+[node name="Played" type="Node" parent="." unique_id=1319574768]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=23306691]
+visible = false
+layout_mode = 0
+offset_left = 1334.0
+offset_top = 11.0
+offset_right = 1585.0
+offset_bottom = 524.0
+text = "Objective:
+Survive"
+
+[node name="ActionHolder" type="VBoxContainer" parent="." unique_id=679385467]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 179.0
+offset_right = 345.0
+offset_bottom = 219.0
+theme_override_constants/separation = 180
+
+[node name="Panel" type="Panel" parent="." unique_id=434815822]
+layout_mode = 0
+offset_left = 138.0
+offset_top = 787.0
+offset_right = 247.0
+offset_bottom = 893.0
+tooltip_text = "Shows the sum and count of all cards. The +X modifier is Madness. Every point of madness causes a 5% chance of missing an action. "
+theme_override_styles/panel = SubResource("StyleBoxFlat_4dbpq")
+
+[node name="Label" type="Label" parent="Panel" unique_id=507777650]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 109.0
+offset_bottom = 107.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 36
+text = "∎ 3
+Σ 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="." unique_id=1663922857]
+layout_mode = 0
+offset_left = 1167.0
+offset_top = 51.0
+offset_right = 1622.0
+offset_bottom = 635.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kdimc")
+
+[node name="Label" type="Label" parent="Panel2" unique_id=847954546]
+custom_minimum_size = Vector2(400, 531)
+clip_contents = true
+layout_mode = 0
+offset_left = 23.0
+offset_top = 26.0
+offset_right = 432.0
+offset_bottom = 584.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("4_twe5h")
+theme_override_font_sizes/font_size = 20
+text = "I am Prince Hamlet, son of the deceased king Hamlet. 
+Hover over cards and actions to get more info. 
+Drag cards into slots, and click the -> button to proceed.
+One cold winter night, I see the ghost of my father...
+"
+autowrap_mode = 2
+clip_text = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1859012885]
+position = Vector2(607, 68.75)
+scale = Vector2(1, 0.4180328)
+texture = ExtResource("4_s4i1f")
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D" unique_id=833591222]
+offset_left = -289.0
+offset_top = -49.637253
+offset_right = -284.0
+offset_bottom = 29.303925
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D" unique_id=1849640348]
+offset_left = -169.0
+offset_top = -47.245094
+offset_right = -164.0
+offset_bottom = 31.696083
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="Sprite2D" unique_id=421748981]
+offset_left = -25.0
+offset_top = -47.245094
+offset_right = -20.0
+offset_bottom = 31.696083
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="Sprite2D" unique_id=445668847]
+offset_left = 176.0
+offset_top = -44.852936
+offset_right = 181.0
+offset_bottom = 34.08824
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="Sprite2D" unique_id=171157685]
+offset_left = 176.0
+offset_top = -44.852936
+offset_right = 181.0
+offset_bottom = 34.08824
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1511807842]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 39.0
+offset_right = 267.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_p1bsv")
+text = "Dec. 20, 1600"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1221236588]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(320, 34)
+texture = ExtResource("5_bh37u")
+
+[node name="Button" type="Button" parent="." unique_id=531999790]
+layout_mode = 0
+offset_left = 1167.0
+offset_top = 658.0
+offset_right = 1199.0
+offset_bottom = 705.0
+tooltip_text = "Brainstorm:
+Reroll offered actions. May result in madness..."
+theme_override_font_sizes/font_size = 28
+text = "R"
+
+[node name="Button2" type="Button" parent="." unique_id=1392008705]
+layout_mode = 0
+offset_left = 1238.0
+offset_top = 660.0
+offset_right = 1270.0
+offset_bottom = 707.0
+tooltip_text = "Solitude:
+Skip choosing an action, and draw 2 cards."
+theme_override_font_sizes/font_size = 28
+text = "+2"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

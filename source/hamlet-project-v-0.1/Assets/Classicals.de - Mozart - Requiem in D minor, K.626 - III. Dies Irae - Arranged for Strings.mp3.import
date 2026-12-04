@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dl36srbn8brgt"
+path="res://.godot/imported/Classicals.de - Mozart - Requiem in D minor, K.626 - III. Dies Irae - Arranged for Strings.mp3-174ff8f3a4995115fb11c0933ece6ea8.mp3str"
+
+[deps]
+
+source_file="res://Assets/Classicals.de - Mozart - Requiem in D minor, K.626 - III. Dies Irae - Arranged for Strings.mp3"
+dest_files=["res://.godot/imported/Classicals.de - Mozart - Requiem in D minor, K.626 - III. Dies Irae - Arranged for Strings.mp3-174ff8f3a4995115fb11c0933ece6ea8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://chg0agx6xa43c"]
+
+[ext_resource type="Script" uid="uid://crn1snqw6a6kx" path="res://Scripts/slot.gd" id="1_luhj6"]
+[ext_resource type="Texture2D" uid="uid://dh1volxlpewic" path="res://Assets/UI_br.png" id="3_c828r"]
+[ext_resource type="Texture2D" uid="uid://cnnv65el5ve0s" path="res://Assets/UI_range.png" id="4_th82r"]
+[ext_resource type="Texture2D" uid="uid://dsfeewilhl3a4" path="res://Assets/UI_sum.png" id="5_nsp58"]
+[ext_resource type="Texture2D" uid="uid://vi1sufb4qeq1" path="res://Assets/UI_isocolor.png" id="6_57lr3"]
+[ext_resource type="Texture2D" uid="uid://dh2j7jif541cj" path="res://Assets/UI_isorank.png" id="7_8bc2s"]
+
+[sub_resource type="Theme" id="Theme_4dbpq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dbpq"]
+bg_color = Color(0.44313726, 0.44313726, 0.44313726, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdimc"]
+bg_color = Color(0.44313726, 0.44313726, 0.44313726, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dbpq"]
+size = Vector2(32, 20)
+
+[node name="Slot" type="StaticBody2D" unique_id=958604150 groups=["slot"]]
+script = ExtResource("1_luhj6")
+metadata/code = {}
+metadata/name = ""
+
+[node name="SlotBack" type="Panel" parent="." unique_id=1103588004]
+custom_minimum_size = Vector2(200, 105)
+offset_left = -100.0
+offset_top = -19.0
+offset_right = 100.0
+offset_bottom = 86.0
+theme = SubResource("Theme_4dbpq")
+theme_override_styles/panel = SubResource("StyleBoxFlat_4dbpq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2034383903]
+position = Vector2(-18, 15)
+texture = ExtResource("3_c828r")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=37202099]
+position = Vector2(-17, 57)
+scale = Vector2(1, 1.25)
+texture = ExtResource("4_th82r")
+
+[node name="Label" type="Label" parent="Sprite2D2" unique_id=300777981]
+offset_left = -12.0
+offset_top = -17.600002
+offset_right = 22.285713
+offset_bottom = 26.971424
+scale = Vector2(0.7, 0.7)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "3
+5"
+horizontal_alignment = 1
+
+[node name="Sprite2D3" type="Panel" parent="." unique_id=2071081953]
+offset_left = -2.0
+offset_top = -12.0
+offset_right = 75.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kdimc")
+
+[node name="UiSum" type="Sprite2D" parent="." unique_id=961811006]
+visible = false
+position = Vector2(-70, 15)
+texture = ExtResource("5_nsp58")
+
+[node name="Label" type="Label" parent="UiSum" unique_id=151205645]
+offset_left = 13.0
+offset_top = -24.0
+offset_right = 53.0
+offset_bottom = 8.0
+scale = Vector2(1, 1.3)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "10"
+
+[node name="UiIsocolor" type="Sprite2D" parent="." unique_id=2074123615]
+visible = false
+position = Vector2(-68, 66)
+texture = ExtResource("6_57lr3")
+
+[node name="UiIsorank" type="Sprite2D" parent="." unique_id=2005026381]
+visible = false
+position = Vector2(-69, 42)
+scale = Vector2(1.25, 1)
+texture = ExtResource("7_8bc2s")
+
+[node name="Label2" type="Label" parent="." unique_id=1844124806]
+offset_left = 6.0
+offset_top = 12.0
+offset_right = 40.0
+offset_bottom = 55.0
+scale = Vector2(1.5, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "3-5
+cards"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=598652474]
+position = Vector2(48, 30)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_4dbpq")

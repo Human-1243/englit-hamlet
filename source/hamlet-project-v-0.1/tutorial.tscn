@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b4041w1wod0kp"]
+
+[ext_resource type="Texture2D" uid="uid://bfacm6rcg2iac" path="res://Assets/Tutorial/Screenshot 2026-12-03 205557.png" id="1_5mrt3"]
+[ext_resource type="Script" uid="uid://bny7eqba1brwu" path="res://tutorial.gd" id="1_hu44a"]
+[ext_resource type="Texture2D" uid="uid://djoyx7ggw5fym" path="res://Assets/Tutorial/Screenshot 2026-12-03 205633.png" id="2_rwowx"]
+[ext_resource type="Texture2D" uid="uid://c4f6k344l2f6l" path="res://Assets/Tutorial/Screenshot 2026-12-03 205637.png" id="3_hu44a"]
+[ext_resource type="Texture2D" uid="uid://craw27xtjkepr" path="res://Assets/Tutorial/Screenshot 2026-12-03 210002.png" id="4_0cr88"]
+[ext_resource type="Texture2D" uid="uid://cxjaddf6g6wq" path="res://Assets/Tutorial/Screenshot 2026-12-03 210112.png" id="5_rwowx"]
+
+[node name="Tutorial" type="Control" unique_id=1609332102]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hu44a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1331516893]
+
+[node name="Screenshot20261203210112" type="Sprite2D" parent="." unique_id=1433688325]
+position = Vector2(872.12506, 408.625)
+scale = Vector2(66.474144, 66.51471)
+texture = ExtResource("5_rwowx")
+
+[node name="Screenshot20261203210002" type="Sprite2D" parent="." unique_id=436539205]
+position = Vector2(1068, 662)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_0cr88")
+
+[node name="Screenshot20261203205633" type="Sprite2D" parent="." unique_id=995695478]
+position = Vector2(1113, 263)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_rwowx")
+
+[node name="Screenshot20261203205637" type="Sprite2D" parent="." unique_id=351035814]
+position = Vector2(441, 681)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_hu44a")
+
+[node name="Button" type="Button" parent="." unique_id=1012032471]
+layout_mode = 0
+offset_left = 1459.0
+offset_top = 816.0
+offset_right = 1546.0
+offset_bottom = 861.0
+theme_override_font_sizes/font_size = 30
+text = "Got it!"
+
+[node name="Screenshot20261203205557" type="Sprite2D" parent="." unique_id=1330116658]
+position = Vector2(461, 256)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_5mrt3")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

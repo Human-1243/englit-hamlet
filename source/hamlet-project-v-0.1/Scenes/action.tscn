@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://kc6vt1ccoolx"]
+
+[ext_resource type="Script" uid="uid://qb06e0k81dhc" path="res://Scripts/action.gd" id="1_2s042"]
+
+[node name="Action" type="Control" unique_id=169558915]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -1420.0
+offset_bottom = -700.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2s042")
+metadata/type = ""
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=304274443]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1965802637]
+layout_mode = 0
+offset_right = 113.0
+offset_bottom = 48.0
+theme_override_constants/separation = 30
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=560575903]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "→"
+
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=53314898]
+layout_mode = 2
+text = "Return"
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=337139265]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SPIRIT COMMUNION"
+
+[connection signal="pressed" from="HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_button_2_pressed"]

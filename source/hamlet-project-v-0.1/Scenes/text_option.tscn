@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://c3ew3nu0ssmc1"]
+
+[ext_resource type="Script" uid="uid://0srnp1b5ba2c" path="res://Scripts/text_option.gd" id="1_d7p7s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4dbpq"]
+bg_color = Color(0.42157513, 0.27044204, 0.57406986, 1)
+border_width_left = 30
+border_width_top = 30
+border_width_right = 30
+border_width_bottom = 30
+border_blend = true
+
+[node name="TextOption" type="Control" unique_id=1170643601]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d7p7s")
+metadata/code = ["the quick brown fox jumps over the lazy god the quick brown fox jumps over the lazy god the quick brown fox jumps over the lazy god the quick brown fox jumps over the lazy god ", "A", "B"]
+
+[node name="Panel" type="Panel" parent="." unique_id=1694263590]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 225.0
+offset_right = 1200.0
+offset_bottom = 675.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4dbpq")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1582770937]
+custom_minimum_size = Vector2(700, 200)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 35.0
+offset_right = 749.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 5
+theme_override_font_sizes/font_size = 30
+text = "Yo gng what's up guys its yo boy hamlet. today well be talking about the political and economic state of the world. But first, a message from our sponsor: NordVPN! NordVpn is a free and open source action RPG game in the magical land of"
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=490089882]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 0
+offset_left = 485.0
+offset_top = 597.0
+offset_right = 585.0
+offset_bottom = 627.0
+text = "Button Text"
+
+[node name="Button2" type="Button" parent="." unique_id=76285903]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 0
+offset_left = 980.0
+offset_top = 597.0
+offset_right = 1080.0
+offset_bottom = 627.0
+text = "Button II text"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1853013880]
+z_index = -1
+layout_mode = 0
+offset_right = 1608.0
+offset_bottom = 574.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1942582634]
+z_index = -1
+layout_mode = 0
+offset_left = -5.0
+offset_top = 687.0
+offset_right = 1603.0
+offset_bottom = 1261.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=653036732]
+z_index = -1
+layout_mode = 0
+offset_left = 1110.0
+offset_top = 168.0
+offset_right = 2718.0
+offset_bottom = 742.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=566612145]
+z_index = -1
+layout_mode = 0
+offset_left = -1149.0
+offset_top = 145.0
+offset_right = 459.0
+offset_bottom = 719.0
+color = Color(1, 1, 1, 0)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

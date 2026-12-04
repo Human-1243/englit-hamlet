@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cvh2jfhwgkw7h"]
+
+[ext_resource type="Script" uid="uid://l85n1ulscv5e" path="res://Scenes/quote_screen.gd" id="1_oa842"]
+
+[node name="EndScreen" type="ColorRect" unique_id=167741426]
+custom_minimum_size = Vector2(1600, 900)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_oa842")
+
+[node name="Label" type="Label" parent="." unique_id=1041495914]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 905.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 96
+text = "THE END"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cke5hrab0br5p"]
+
+[ext_resource type="Script" uid="uid://dggdkr34uyn0y" path="res://menu.gd" id="1_bo1nx"]
+[ext_resource type="Shader" uid="uid://ci08pxp4btqym" path="res://Scripts/board.gdshader" id="2_8gbba"]
+[ext_resource type="AudioStream" uid="uid://dl36srbn8brgt" path="res://Assets/Classicals.de - Mozart - Requiem in D minor, K.626 - III. Dies Irae - Arranged for Strings.mp3" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://b4041w1wod0kp" path="res://tutorial.tscn" id="4_jjvhh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4dbpq"]
+shader = ExtResource("2_8gbba")
+shader_parameter/strength = 0.2000000095
+shader_parameter/speed = 0.162000007695
+
+[node name="Menu" type="Control" unique_id=1356020368]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bo1nx")
+
+[node name="Control" type="Control" parent="." unique_id=368678041]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=905302530]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 63.0
+offset_right = 1181.0
+offset_bottom = 242.0
+theme_override_font_sizes/font_size = 72
+text = "HAMLET: 
+METHOD AND MADNESS"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=1793611192]
+layout_mode = 0
+offset_left = 678.0
+offset_top = 355.0
+offset_right = 838.0
+offset_bottom = 425.0
+theme_override_font_sizes/font_size = 50
+text = "START"
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=771241119]
+z_index = -1
+material = SubResource("ShaderMaterial_4dbpq")
+layout_mode = 0
+offset_right = 1650.0
+offset_bottom = 931.0
+mouse_filter = 2
+color = Color(0.26293245, 0.26293245, 0.26293245, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=513232235]
+stream = ExtResource("3_8gbba")
+autoplay = true
+parameters/looping = true
+
+[node name="Tutorial" parent="." unique_id=1609332102 instance=ExtResource("4_jjvhh")]
+layout_mode = 1
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
