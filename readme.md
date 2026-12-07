@@ -13,4 +13,6 @@ Read my analysis: Open the folder called Other, which contains a .docx file whic
 
 **Known issues:** <br>
   UI: HTML does not let me properly render UTF-8 characters like the sum and rectangle symbols. Thus, I replaced them with plain text.
+  Page Title: The game still shows as "Ball Simulator", which is the name of an old iteration. Please disregard. 
+  
 
