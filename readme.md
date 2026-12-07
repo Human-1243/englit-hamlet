@@ -1,4 +1,4 @@
-This is where my Hamlet project for English Literature 11 is hosted.
+This is where my Hamlet project for English Literature 11 is hosted. :)
 
 **Play game: Go to https://human-1243.github.io/englit-hamlet**
 
@@ -13,5 +13,4 @@ Read my analysis: Open the folder called Other, which contains a .docx file whic
 
 **Known issues:** <br>
   UI: HTML does not let me properly render UTF-8 characters like the sum and rectangle symbols. Thus, I replaced them with plain text.
-  
-  Screen bounds: There exists a blank area in the screen when played in browser. It works in desktop for me. 
+
